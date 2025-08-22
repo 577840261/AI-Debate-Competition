@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI辩论赛平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 AI辩论赛平台</h1>
+            <nav>
+                <button id="homeBtn" class="nav-btn active">首页</button>
+                <button id="customBtn" class="nav-btn">自定义辩题</button>
+                <button id="historyBtn" class="nav-btn">历史记录</button>
+            </nav>
+        </header>
+
+        <main id="mainContent">
+            <!-- 首页内容 -->
+            <div id="homePage" class="page active">
+                <h2>选择辩题开始辩论</h2>
+                <div class="topics-grid">
+                    <div class="topic-card" data-topic="高考应该取消英语科目">
+                        <h3>高考应该取消英语科目</h3>
+                        <p>讨论英语在高考中的必要性和公平性</p>
+                    </div>
+                    <div class="topic-card" data-topic="手机应该被禁止带入校园">
+                        <h3>手机应该被禁止带入校园</h3>
+                        <p>探讨手机对学习环境的影响</p>
+                    </div>
+                    <div class="topic-card" data-topic="网络游戏对青少年弊大于利">
+                        <h3>网络游戏对青少年弊大于利</h3>
+                        <p>分析游戏对学生成长的正负面作用</p>
+                    </div>
+                    <div class="topic-card" data-topic="应该降低刑事责任年龄">
+                        <h3>应该降低刑事责任年龄</h3>
+                        <p>讨论未成年人犯罪的法律责任问题</p>
+                    </div>
+                    <div class="topic-card" data-topic="追星文化对青少年有积极意义">
+                        <h3>追星文化对青少年有积极意义</h3>
+                        <p>探讨偶像文化的教育价值和影响</p>
+                    </div>
+                    <div class="topic-card" data-topic="学校应该取消期中期末考试">
+                        <h3>学校应该取消期中期末考试</h3>
+                        <p>讨论传统考试制度的利弊得失</p>
+                    </div>
+                    <div class="topic-card" data-topic="短视频平台应该限制青少年使用时间">
+                        <h3>短视频平台应该限制青少年使用时间</h3>
+                        <p>分析短视频对学习和生活的影响</p>
+                    </div>
+                    <div class="topic-card" data-topic="校服应该由学生自主设计">
+                        <h3>校服应该由学生自主设计</h3>
+                        <p>探讨学生参与校园文化建设的意义</p>
+                    </div>
+                    <div class="topic-card" data-topic="高中生应该被允许谈恋爱">
+                        <h3>高中生应该被允许谈恋爱</h3>
+                        <p>讨论青春期情感教育的重要性</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 自定义辩题页面 -->
+            <div id="customPage" class="page">
+                <h2>创建自定义辩题</h2>
+                <div class="custom-form">
+                    <div class="form-group">
+                        <label for="customTopic">辩题标题：</label>
+                        <input type="text" id="customTopic" placeholder="请输入辩题..." maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="topicDesc">辩题描述：</label>
+                        <textarea id="topicDesc" placeholder="简要描述辩题背景和争议点..." rows="4"></textarea>
+                    </div>
+                    <button id="createTopicBtn" class="primary-btn">创建并开始辩论</button>
+                </div>
+            </div>
+
+            <!-- 历史记录页面 -->
+            <div id="historyPage" class="page">
+                <h2>辩论历史记录</h2>
+                <div id="historyList" class="history-list">
+                    <p class="empty-state">暂无辩论记录</p>
+                </div>
+            </div>
+
+            <!-- 辩论页面 -->
+            <div id="debatePage" class="page">
+                <div class="debate-header">
+                    <h2 id="debateTitle">辩论主题</h2>
+                    <div class="position-selector">
+                        <button id="proBtn" class="position-btn">我支持正方</button>
+                        <button id="conBtn" class="position-btn">我支持反方</button>
+                    </div>
+                </div>
+                
+                <div id="debateArea" class="debate-area" style="display: none;">
+                    <div class="debate-info">
+                        <div class="position-info">
+                            <span id="userPosition"></span> vs <span id="aiPosition"></span>
+                        </div>
+                        <div class="round-info">第 <span id="currentRound">1</span> 轮</div>
+                    </div>
+                    
+                    <div id="debateMessages" class="debate-messages"></div>
+                    
+                    <div class="input-area">
+                        <textarea id="userInput" placeholder="请输入您的观点..." rows="3"></textarea>
+                        <button id="sendBtn" class="primary-btn">发送观点</button>
+                        <button id="endDebateBtn" class="secondary-btn">结束辩论</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
